@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/icons/icon48.png" alt="ScamShield Logo" width="38" height="38">
+        <div>
+          <h1>ScamShield Settings</h1>
+          <p class="subtitle">Local Protection Policy, Blocklist &amp; Privacy Controls</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="versionPill" class="pill pill-blue">Version 1.0.0</span>
+        <span id="protectionModePill" class="pill pill-cyan">Phase 1 Local DNR</span>
+      </div>
+    </header>
+
+    <!-- Prominent Unprotected Warning Banner -->
+    <div id="disabledWarningBanner" class="alert-disabled hidden" role="alert">
+      <strong>Protection Disabled:</strong> Your browser is no longer protected by ScamShield.
+      Dynamic DNR blocking rules are currently inactive until you re-enable protection.
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="settingsFeedback" class="feedback hidden" role="status"></div>
+
+    <main class="grid-layout">
+      <!-- Protection Status & Mode -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Protection Status</h2>
+            <p id="protectionDescription" class="muted">
+              Real-time local domain blocking via Chromium Declarative Net Request.
+            </p>
+          </div>
+          <label class="toggle-switch" aria-label="Enable or Disable ScamShield Protection">
+            <input type="checkbox" id="settingsProtectionToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <dl class="info-grid">
+          <div class="info-item">
+            <dt>Protection Mode</dt>
+            <dd id="protectionModeValue">Local Dynamic DNR + Heuristic Risk Scorer (Phase 1)</dd>
+          </div>
+          <div class="info-item">
+            <dt>Active DNR Rules</dt>
+            <dd id="activeDnrCountValue">0</dd>
+          </div>
+          <div class="info-item">
+            <dt>Blocked Navigation Events</dt>
+            <dd id="totalBlockedValue">0</dd>
+          </div>
+          <div class="info-item">
+            <dt>Last Updated</dt>
+            <dd id="lastUpdatedValue">Never</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Maintenance & Reset Actions -->
+      <section class="card">
+        <h2>Maintenance &amp; Data Controls</h2>
+        <p class="muted">
+          Manage local statistics, synchronize dynamic DNR rules, or restore factory Phase 1 defaults.
+        </p>
+
+        <div class="action-stack">
+          <div class="action-row">
+            <div>
+              <strong>Synchronize Dynamic DNR Rules</strong>
+              <p class="muted-small">Rebuilds Chromium DNR rules from saved local blocklist entries.</p>
+            </div>
+            <button type="button" id="syncRulesBtn" class="btn btn-secondary">Sync Rules</button>
+          </div>
+
+          <div class="action-row">
+            <div>
+              <strong>Clear Local Event History</strong>
+              <p class="muted-small">Removes recorded navigation block events and resets the event counter.</p>
+            </div>
+            <button type="button" id="clearHistoryBtn" class="btn btn-danger">Clear History</button>
+          </div>
+
+          <div class="action-row">
+            <div>
+              <strong>Restore Default Settings</strong>
+              <p class="muted-small">Re-enables protection and restores default test rules from rules/default-rules.json.</p>
+            </div>
+            <button type="button" id="restoreDefaultsBtn" class="btn btn-danger">Restore Defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blocklist Management -->
+      <section class="card card-wide">
+        <div class="card-header">
+          <div>
+            <h2>Local Blocklist Management</h2>
+            <p class="muted">Add or remove domains enforced locally by dynamic DNR redirect rules.</p>
+          </div>
+          <span id="blocklistCountBadge" class="pill pill-blue">0 entries</span>
+        </div>
+
+        <form id="settingsAddForm" class="add-form" novalidate>
+          <input
+            type="text"
+            id="settingsDomainInput"
+            class="text-input"
+            placeholder="Domain (e.g. phishing-test.invalid)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Domain to block"
+          >
+          <input
+            type="text"
+            id="settingsReasonInput"
+            class="text-input"
+            placeholder="Reason (optional)"
+            autocomplete="off"
+            aria-label="Block reason"
+          >
+          <button type="submit" class="btn btn-primary">Add Domain</button>
+        </form>
+
+        <div class="lists-split">
+          <div>
+            <h3 class="subhead">Default Test Entries</h3>
+            <ul id="settingsDefaultList" class="domain-table"></ul>
+          </div>
+          <div>
+            <h3 class="subhead">Custom Blocked Domains</h3>
+            <ul id="settingsCustomList" class="domain-table"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Architecture Notice -->
+      <section class="card card-wide">
+        <h2>Privacy &amp; Phase 1 Security Guarantees</h2>
+        <ul class="privacy-list">
+          <li><strong>100% Local Execution:</strong> Phase 1 operates completely offline without backend servers, external threat APIs, telemetry, or API keys.</li>
+          <li><strong>Minimal Data Logging:</strong> Event logs store only the matched domain, sanitized path, reason, and timestamp (capped at 100 entries). Full URL query strings and authentication tokens are never stored.</li>
+          <li><strong>Permission Transparency:</strong> Host permissions (<code>http://*/*</code> and <code>https://*/*</code>) are declared solely because Chromium Manifest V3 requires host access to redirect blocked navigations to <code>warning/blocked.html</code>. ScamShield injects no content scripts and never reads page content.</li>
+          <li><strong>Extension Version:</strong> <span id="privacyVersionText">1.0.0</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

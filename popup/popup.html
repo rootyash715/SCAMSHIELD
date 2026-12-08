@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield Protection</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icons/icon48.png" alt="ScamShield Logo" class="brand-logo" width="30" height="30">
+        <div class="brand-text">
+          <h1 class="brand-title">ScamShield</h1>
+          <span class="brand-subtitle">Local Threat Guard</span>
+        </div>
+      </div>
+      <div id="statusBadge" class="status-pill status-active" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusBadgeText">PROTECTED</span>
+      </div>
+    </header>
+
+    <!-- Main Protection Card -->
+    <section class="card protection-card" aria-labelledby="protectionHeading">
+      <div class="protection-top">
+        <div>
+          <h2 id="protectionHeading" class="card-title">Browser Protection</h2>
+          <p id="securityStatusText" class="status-description">Active local DNR blocking is enabled.</p>
+        </div>
+        <label class="toggle-switch" aria-label="Toggle ScamShield Protection">
+          <input type="checkbox" id="protectionToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Blocked Domains</span>
+          <strong id="blockedDomainsCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Blocked Events</span>
+          <strong id="blockedEventsCount" class="stat-value">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Status Toast -->
+    <div id="feedbackBanner" class="feedback-banner hidden" role="alert"></div>
+
+    <!-- URL Scanner -->
+    <section class="card" aria-labelledby="scannerHeading">
+      <div class="section-header">
+        <h2 id="scannerHeading" class="card-title">URL Scanner</h2>
+        <span class="tag tag-cyan">Heuristic v1</span>
+      </div>
+      <form id="scanForm" class="input-row" novalidate>
+        <input
+          type="text"
+          id="scanUrlInput"
+          class="text-input"
+          placeholder="https://example.invalid/login"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="URL to scan"
+        >
+        <button type="submit" id="scanBtn" class="btn btn-primary">Scan</button>
+      </form>
+
+      <div id="scanResultBox" class="scan-result hidden">
+        <div class="scan-result-header">
+          <span id="scanVerdictBadge" class="tag">LOW RISK</span>
+          <span id="scanScoreText" class="scan-score">Score: 0/100</span>
+        </div>
+        <dl class="kv-list">
+          <div class="kv-row">
+            <dt>Normalized Host</dt>
+            <dd id="scanHostname">-</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Blocklist Match</dt>
+            <dd id="scanBlocklistMatch">Not listed</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Assessment</dt>
+            <dd id="scanReason">-</dd>
+          </div>
+        </dl>
+        <button type="button" id="blockScannedBtn" class="btn btn-danger btn-small hidden">
+          Add Host to Blocklist
+        </button>
+      </div>
+    </section>
+
+    <!-- Blocklist Management -->
+    <section class="card" aria-labelledby="blocklistHeading">
+      <div class="section-header">
+        <h2 id="blocklistHeading" class="card-title">Local Blocklist</h2>
+        <span id="dnrSyncLabel" class="tag tag-blue">0 DNR Rules</span>
+      </div>
+
+      <form id="addDomainForm" class="input-row" novalidate>
+        <input
+          type="text"
+          id="addDomainInput"
+          class="text-input"
+          placeholder="Add domain (e.g. phishing-test.invalid)"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Domain to add to blocklist"
+        >
+        <button type="submit" id="addDomainBtn" class="btn btn-secondary">Add</button>
+      </form>
+
+      <div class="list-group">
+        <h3 class="list-subheading">Default Test Entries</h3>
+        <ul id="defaultDomainsList" class="domain-list"></ul>
+      </div>
+
+      <div class="list-group">
+        <h3 class="list-subheading">Custom Blocked Domains</h3>
+        <ul id="customDomainsList" class="domain-list"></ul>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="card" aria-labelledby="activityHeading">
+      <div class="section-header">
+        <h2 id="activityHeading" class="card-title">Recent Activity</h2>
+        <span class="muted-meta">Latest blocks</span>
+      </div>
+      <ul id="recentActivityList" class="activity-list"></ul>
+    </section>
+
+    <!-- About Drawer (toggled from footer) -->
+    <section id="aboutPanel" class="card about-card hidden" aria-labelledby="aboutHeading">
+      <div class="section-header">
+        <h2 id="aboutHeading" class="card-title">About ScamShield</h2>
+        <button type="button" id="closeAboutBtn" class="btn-link">Close</button>
+      </div>
+      <p class="about-copy">
+        ScamShield Phase 1 protects your browser locally using Chromium Manifest V3
+        Declarative Net Request dynamic rules and deterministic URL risk heuristics.
+        No external servers, tracking, or query-string logging are used.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-links">
+        <button type="button" id="openSettingsBtn" class="btn-link">Settings</button>
+        <span class="divider">•</span>
+        <button type="button" id="aboutBtn" class="btn-link">About ScamShield</button>
+      </div>
+      <span id="versionLabel" class="version-label">Version 1.0.0</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

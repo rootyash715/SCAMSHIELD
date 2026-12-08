@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield Security Alert - Website Blocked</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="warning-shell" role="main">
+    <section class="warning-card" aria-labelledby="alertHeadline">
+      <div class="alert-banner">
+        <div class="alert-icon-wrap" aria-hidden="true">
+          <img src="../assets/icons/icon48.png" alt="" width="40" height="40">
+        </div>
+        <div>
+          <p class="alert-kicker">SCAMSHIELD SECURITY ALERT</p>
+          <h1 id="alertHeadline" class="alert-title">DANGEROUS WEBSITE BLOCKED</h1>
+        </div>
+      </div>
+
+      <p id="alertSummary" class="alert-summary">
+        ScamShield has prevented access to a domain on your local security blocklist.
+      </p>
+
+      <div class="details-panel">
+        <dl class="details-grid">
+          <div class="detail-row">
+            <dt>Blocked Hostname</dt>
+            <dd id="blockedHostname" class="mono-highlight">Verifying...</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Original Destination</dt>
+            <dd id="originalDestination" class="mono-text">Verifying...</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Detection Reason</dt>
+            <dd id="detectionReason">Checking local security policy...</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Security Status</dt>
+            <dd id="securityStatus">
+              <span id="securityStatusBadge" class="status-badge">Protection Active</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" id="returnSafetyBtn" class="btn btn-primary">
+          Return to Safety
+        </button>
+        <button type="button" id="openSettingsBtn" class="btn btn-secondary">
+          Open ScamShield Settings
+        </button>
+        <button
+          type="button"
+          id="proceedDisabledBtn"
+          class="btn btn-disabled"
+          disabled
+          aria-disabled="true"
+          title="Bypassing blocked domains is disabled in Phase 1 security policy."
+        >
+          Proceed Anyway (Disabled by Policy)
+        </button>
+      </div>
+
+      <footer class="warning-footer">
+        <p>
+          Protected locally by ScamShield Phase 1. No URL parameters or external redirects are executed on this page.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

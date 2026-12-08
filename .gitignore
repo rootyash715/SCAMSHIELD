@@ -1,0 +1,26 @@
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node / test artifacts
+node_modules/
+npm-debug.log*
+coverage/
+
+# Python / future backend artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.sqlite3
+
+# Extension packaging outputs
+*.zip
+*.crx
+*.pem

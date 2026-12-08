@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Default Phase 1 local test rules for ScamShield. Uses only IANA-reserved .invalid test domains and never blocks real production websites by default.",
+  "defaultDomains": [
+    {
+      "domain": "scamshield-test.invalid",
+      "reason": "Default ScamShield reserved test domain (RFC 2606 .invalid)",
+      "category": "test-verification",
+      "source": "default",
+      "enabled": true
+    }
+  ]
+}
